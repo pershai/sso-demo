@@ -1,0 +1,30 @@
+# Server Configuration
+server:
+  port: 8080
+
+# Keycloak OAuth2 Configuration
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: sso-demo-client
+            client-secret: ${SSO_DEMO_CLIENT_SECRET}
+            scope: openid,profile,email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8800/realms/my-sso-demo-realm
+            user-name-attribute: preferred_username
+
+  # Thymeleaf Configuration
+  thymeleaf:
+    cache: false
+
+# Logging
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
+      keycloak: DEBUG

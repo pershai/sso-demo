@@ -1,25 +1,33 @@
 version: '3.8'
 
 services:
+
+  postgres-db:
+    image: postgres:latest
+    volumes:
+      - keycloak_db_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: keycloak
+
   keycloak:
-    image: quay.io/keycloak/keycloak:25.0.5
-    container_name: keycloak
+    image: quay.io/keycloak/keycloak:25.0
+    command: start-dev # Use development mode
     environment:
       KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: admin
-      KC_DB: dev-file
-      KC_HTTP_RELATIVE_PATH: /auth  # This is important for Keycloak 25+
+      KEYCLOAK_ADMIN_PASSWORD: keycloak
+
+      KC_DB: postgres
+      KC_DB_URL_HOST: postgres-db
+      KC_DB_DATABASE: keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+
     ports:
-      - "9090:8080"
-    volumes:
-      - keycloak_data:/opt/keycloak/data
-    command: start-dev
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      - "8800:8080" # Map port 8800 on the host to port 8080 in the container
+    depends_on:
+      - postgres-db
 
 volumes:
-  keycloak_data:
-    name: keycloak_data
+  keycloak_db_data:

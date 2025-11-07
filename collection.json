@@ -1,0 +1,72 @@
+{
+  "info": {
+    "_postman_id": "your-collection-id",
+    "name": "SSO Demo API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Authorization Code",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/oauth2/authorization/keycloak?response_type=code&client_id=sso-demo-client&redirect_uri=http://localhost:8080/login/oauth2/code/keycloak&scope=openid%20profile%20email&state=random_state_string",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["oauth2", "authorization", "keycloak"],
+          "query": [
+            {"key": "response_type", "value": "code"},
+            {"key": "client_id", "value": "sso-demo-client"},
+            {"key": "redirect_uri", "value": "http://localhost:8080/login/oauth2/code/keycloak"},
+            {"key": "scope", "value": "openid profile email"},
+            {"key": "state", "value": "random_state_string"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Access Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/x-www-form-urlencoded"}
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {"key": "grant_type", "value": "authorization_code"},
+            {"key": "client_id", "value": "sso-demo-client"},
+            {"key": "client_secret", "value": "YOUR_CLIENT_SECRET"},
+            {"key": "code", "value": "PASTE_AUTHORIZATION_CODE_HERE"},
+            {"key": "redirect_uri", "value": "http://localhost:8080/login/oauth2/code/keycloak"}
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8800/realms/my-sso-demo-realm/protocol/openid-connect/token",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8800",
+          "path": ["realms", "my-sso-demo-realm", "protocol", "openid-connect", "token"]
+        }
+      }
+    },
+    {
+      "name": "Validate Token",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization", "value": "Bearer YOUR_ACCESS_TOKEN"}
+        ],
+        "url": {
+          "raw": "http://localhost:8081/api/tokens/validate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "tokens", "validate"]
+        }
+      }
+    }
+  ]
+}

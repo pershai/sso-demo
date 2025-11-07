@@ -2,7 +2,7 @@
 server:
   port: 8080
 
-# Keycloak OAuth2 Configuration
+# OAuth2 Configuration
 spring:
   security:
     oauth2:
@@ -12,19 +12,29 @@ spring:
             client-id: sso-demo-client
             client-secret: ${SSO_DEMO_CLIENT_SECRET}
             scope: openid,profile,email
+            redirect-uri: 'http://localhost:8080/login/oauth2/code/keycloak'
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:your-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:your-google-client-secret}
+            scope:
+              - openid
+              - profile
+              - email
+            redirect-uri: 'http://localhost:8080/login/oauth2/code/google'
         provider:
           keycloak:
             issuer-uri: http://localhost:8800/realms/my-sso-demo-realm
             user-name-attribute: preferred_username
+          google:
+            issuer-uri: https://accounts.google.com
 
-  # Thymeleaf Configuration
+# Thymeleaf Configuration
+spring:
   thymeleaf:
     cache: false
 
 # Logging
 logging:
   level:
-    org:
-      springframework:
-        security: DEBUG
-      keycloak: DEBUG
+    org.springframework.security: DEBUG
+    org.keycloak: DEBUG
